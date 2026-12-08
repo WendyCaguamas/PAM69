@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEN YURI | Cosmic Rock</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #39ff14;
+    --dark-green: #00b82e;
+    --black: #020403;
+}
+
+body {
+    background: var(--black);
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* FONDO */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 50%,
+      rgba(0,255,60,.10), transparent 55%),
+      radial-gradient(circle at 10% 80%,
+      rgba(0,120,30,.12), transparent 40%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--green);
+    text-shadow: 0 0 15px var(--green);
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #b5c9b5;
+    font-size: 17px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--green);
+    text-shadow: 0 0 12px var(--green);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.tag {
+    color: var(--green);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 7px;
+    margin-bottom: 25px;
+    animation: pulse 2s infinite;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(42px, 9vw, 105px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: white;
+    text-shadow:
+       0 0 10px var(--green),
+       0 0 30px #00d832,
+       0 0 70px #00b82e;
+    animation: appear 1.5s ease;
+}
+
+h1 span {
+    color: var(--green);
+}
+
+.subtitle {
+    margin-top: 25px;
+    font-size: clamp(17px, 3vw, 24px);
+    color: #a8b8a8;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.description {
+    max-width: 600px;
+    color: #829382;
+    font-size: 19px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+/* BOTONES */
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 14px 32px;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+    border: 1px solid var(--green);
+}
+
+.primary {
+    background: var(--green);
+    color: black;
+    box-shadow: 0 0 20px rgba(57,255,20,.4);
+}
+
+.secondary {
+    color: var(--green);
+    background: transparent;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px var(--green);
+}
+
+/* CONSTELACIONES DECORATIVAS */
+
+.stars {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--green);
+    animation: twinkle 3s infinite alternate;
+}
+
+.star1 { top: 25%; left: 15%; }
+.star2 { top: 55%; left: 85%; animation-delay: 1s; }
+.star3 { top: 75%; left: 22%; animation-delay: 2s; }
+.star4 { top: 20%; left: 75%; animation-delay: .5s; }
+
+/* SECCION */
+
+.section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(22px, 4vw, 35px);
+    color: var(--green);
+    text-shadow: 0 0 15px #00ff44;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 35px 20px;
+    background: rgba(0,30,10,.45);
+    border: 1px solid rgba(57,255,20,.25);
+    backdrop-filter: blur(10px);
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--green);
+    box-shadow: 0 0 25px rgba(57,255,20,.2);
+}
+
+.card .symbol {
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: var(--green);
+    text-shadow: 0 0 20px var(--green);
+}
+
+.card h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--green);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.card p {
+    color: #9aaa9a;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #536453;
+    border-top: 1px solid rgba(57,255,20,.15);
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+/* ANIMACIONES */
+
+@keyframes pulse {
+    0%, 100% { opacity: .5; }
+    50% { opacity: 1; }
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .subtitle {
+        letter-spacing: 2px;
+    }
+
+    .description {
+        font-size: 16px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        width: 85%;
+    }
+
+    .btn {
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="background-glow"></div>
+
+<div class="stars star1"></div>
+<div class="stars star2"></div>
+<div class="stars star3"></div>
+<div class="stars star4"></div>
+
+<header>
+    <div class="logo">✦ GREEN YURI</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#universe">UNIVERSE</a>
+        <a href="#rock">ROCK</a>
+    </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+
+    <div class="tag">✦ WELCOME TO THE UNKNOWN ✦</div>
+
+    <h1>GREEN <span>YURI</span></h1>
+
+    <div class="subtitle">
+        COSMIC ENERGY • DARK ROCK • INFINITE STARS
+    </div>
+
+    <p class="description">
+        Entre constelaciones y sombras nace una nueva dimensión.
+        Un universo donde la música, la energía y el caos
+        se convierten en arte.
+    </p>
+
+    <div class="buttons">
+        <a href="#universe" class="btn primary">EXPLORE UNIVERSE</a>
+        <a href="#rock" class="btn secondary">FEEL THE ROCK</a>
+    </div>
+
+</section>
+
+<section class="section" id="universe">
+
+    <h2>THE UNIVERSE</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="symbol">✧</div>
+            <h3>CONSTELLATIONS</h3>
+            <p>Conexiones infinitas entre estrellas y galaxias.</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">☄</div>
+            <h3>ENERGY</h3>
+            <p>Una corriente de energía verde atraviesa el cosmos.</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">♬</div>
+            <h3>DARK ROCK</h3>
+            <p>El sonido de un universo oscuro y rebelde.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="rock">
+    <h2>BEYOND THE STARS</h2>
+    <p class="description" style="margin:auto">
+        NO LIMITS. NO FEAR. JUST ENERGY.
+        <br>
+        <span style="color:#39ff14">WELCOME TO GREEN YURI.</span>
+    </p>
+</section>
+
+</main>
+
+<footer>
+    © 2026 GREEN YURI — LOST IN THE COSMOS
+</footer>
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let width, height;
+let mouse = { x: null, y: null };
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+
+    const amount = Math.min(
+        160,
+        Math.max(45, Math.floor(width * height / 8500))
+    );
+
+    particles = [];
+
+    for(let i = 0; i < amount; i++) {
+        particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - .5) * .5,
+            vy: (Math.random() - .5) * .5,
+            radius: Math.random() * 2 + .5,
+            alpha: Math.random()
+        });
+    }
+}
+
+window.addEventListener("resize", resize);
+
+window.addEventListener("mousemove", e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+});
+
+window.addEventListener("touchmove", e => {
+    mouse.x = e.touches[0].clientX;
+    mouse.y = e.touches[0].clientY;
+}, { passive: true });
+
+window.addEventListener("touchend", () => {
+    mouse.x = null;
+    mouse.y = null;
+});
+
+window.addEventListener("mouseout", e => {
+    if(!e.relatedTarget) {
+        mouse.x = null;
+        mouse.y = null;
+    }
+});
+
+function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach((p, i) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if(p.x < 0 || p.x > width) p.vx *= -1;
+        if(p.y < 0 || p.y > height) p.vy *= -1;
+
+        // Interacción con el cursor
+        if(mouse.x !== null) {
+            let dx = mouse.x - p.x;
+            let dy = mouse.y - p.y;
+            let distance = Math.sqrt(dx*dx + dy*dy);
+
+            if(distance < 130 && distance > 0) {
+                p.x -= dx / distance * .8;
+                p.y -= dy / distance * .8;
+            }
+        }
+
+        // Partículas luminosas
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(57,255,20,${.3 + p.alpha * .7})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#39ff14";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Conexiones de constelaciones
+        for(let j = i + 1; j < particles.length; j++) {
+            let p2 = particles[j];
+
+            let dx = p.x - p2.x;
+            let dy = p.y - p2.y;
+            let distance = Math.sqrt(dx*dx + dy*dy);
+
+            if(distance < 125) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+
+                ctx.strokeStyle =
+                    `rgba(57,255,20,${(1-distance/125)*.35})`;
+
+                ctx.lineWidth = .7;
+                ctx.stroke();
+            }
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+
+resize();
+draw();
+</script>
+
+</body>
+</html>
